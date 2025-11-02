@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  background: #0c0f1a;
+}
+
+input,
+textarea,
+select {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}

@@ -1,0 +1,25 @@
+<form class="relative flex w-full items-center" (ngSubmit)="onSubmit($event)">
+  <lucide-icon name="search" class="pointer-events-none absolute left-5 h-5 w-5 text-white/50"></lucide-icon>
+  <input
+    [formControl]="control"
+    [placeholder]="placeholder"
+    type="search"
+    class="w-full rounded-full border border-white/15 bg-black/30 py-4 pl-14 pr-28 text-sm text-white shadow-inner shadow-black/40 backdrop-blur-md transition focus:border-accent/80 focus:outline-none"
+  />
+  <div class="absolute right-3 flex items-center gap-2">
+    <button
+      type="button"
+      class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-white/70 transition hover:border-white/20 hover:bg-white/10"
+      (click)="onClear()"
+    >
+      Clear
+    </button>
+    <button
+      type="submit"
+      class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition hover:shadow-primary/40"
+    >
+      Search
+      <lucide-icon name="arrow-right" class="h-4 w-4"></lucide-icon>
+    </button>
+  </div>
+</form>

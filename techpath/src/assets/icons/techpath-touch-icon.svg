@@ -1,0 +1,16 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradTouch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C5CE7" />
+      <stop offset="100%" stop-color="#00D1FF" />
+    </linearGradient>
+    <linearGradient id="shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(12, 15, 26, 0.7)" />
+      <stop offset="100%" stop-color="rgba(12, 15, 26, 0.3)" />
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="48" fill="#0C0F1A" />
+  <rect x="18" y="18" width="144" height="144" rx="40" fill="url(#gradTouch)" />
+  <path d="M64 58H116V72H96V128H84V72H64V58Z" fill="#F5F7FF" />
+  <ellipse cx="90" cy="136" rx="55" ry="10" fill="url(#shadow)" />
+</svg>

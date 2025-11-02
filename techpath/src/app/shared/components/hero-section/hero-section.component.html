@@ -1,0 +1,57 @@
+<section class="relative overflow-hidden rounded-[48px] border border-white/10 bg-gradient-hero px-6 py-16 text-white shadow-glass sm:px-10 md:px-16" data-aos="fade-up">
+  <div class="absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-black/30 to-transparent md:block"></div>
+  <div class="relative grid gap-12 md:grid-cols-2 md:items-center">
+    <div class="space-y-6">
+      <span class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-white/70">
+        <lucide-icon name="sparkles" class="h-4 w-4"></lucide-icon>
+        {{ eyebrow }}
+      </span>
+      <h1 class="font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
+        {{ title }}
+      </h1>
+      <p class="max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+        {{ subtitle }}
+      </p>
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <button
+          type="button"
+          class="inline-flex items-center gap-2 rounded-full bg-white/90 px-6 py-3 text-sm font-semibold text-ink shadow-lg shadow-black/25 transition hover:bg-white"
+          (click)="handleCta()"
+        >
+          {{ ctaLabel }}
+          <lucide-icon name="arrow-right" class="h-4 w-4"></lucide-icon>
+        </button>
+        <span class="text-xs uppercase tracking-[0.3em] text-white/60">Real-time demand insights · Guided sprints</span>
+      </div>
+    </div>
+
+    <div class="relative flex flex-col gap-6">
+      <app-search-bar [control]="searchControl" [placeholder]="placeholder" (search)="handleSearch($event)"></app-search-bar>
+      <div class="flex flex-wrap gap-3 text-xs text-white/70">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-2">
+          <lucide-icon name="database" class="h-4 w-4"></lucide-icon>
+          Data Analyst
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-2">
+          <lucide-icon name="code" class="h-4 w-4"></lucide-icon>
+          Web Developer
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-2">
+          <lucide-icon name="brain" class="h-4 w-4"></lucide-icon>
+          AI Engineer
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-2">
+          <lucide-icon name="shield" class="h-4 w-4"></lucide-icon>
+          Cybersecurity
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-2">
+          <lucide-icon name="cloud" class="h-4 w-4"></lucide-icon>
+          Cloud Architect
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-primary/40 blur-3xl"></div>
+  <div class="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-accent/40 blur-3xl"></div>
+</section>
