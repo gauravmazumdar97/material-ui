@@ -1,0 +1,32 @@
+<section class="mx-auto w-full max-w-6xl space-y-12 px-6 py-20 text-white sm:px-8">
+  <header class="space-y-4" data-aos="fade-up">
+    <h1 class="font-display text-4xl">Resources hub</h1>
+    <p class="max-w-3xl text-base leading-relaxed text-white/70">
+      Bookmark live workshops, templates, and interactive labs that align with every milestone in your roadmap. Each resource is vetted by TechPath mentors and updated monthly.
+    </p>
+  </header>
+
+  <div class="grid gap-6 md:grid-cols-3">
+    @for (category of categories; track category.title) {
+      <article class="flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-white/5 p-6 shadow-card" data-aos="fade-up">
+        <div class="space-y-3">
+          <h2 class="font-display text-xl text-white">{{ category.title }}</h2>
+          <p class="text-sm leading-relaxed text-white/65">{{ category.description }}</p>
+        </div>
+        <ul class="mt-4 space-y-3 text-sm text-white/75">
+          @for (item of category.items; track item.label) {
+            <li>
+              <a [href]="item.url" class="group inline-flex w-full items-center justify-between rounded-2xl border border-white/10 bg-black/20 px-4 py-3 transition hover:border-white/30 hover:bg-white/10">
+                <span>{{ item.label }}</span>
+                <span class="flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/40">
+                  {{ item.type }}
+                  <lucide-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1"></lucide-icon>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

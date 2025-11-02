@@ -1,0 +1,65 @@
+<nav class="relative z-30 border-b border-white/5 bg-black/30 backdrop-blur-lg">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4 sm:px-8">
+    <a routerLink="/home" class="group flex items-center gap-3 text-lg font-semibold tracking-tight text-white">
+      <div class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-primary to-accent text-white shadow-glass transition-transform duration-300 group-hover:scale-105">
+        <span class="text-base font-bold">TP</span>
+      </div>
+      <div class="flex flex-col leading-none">
+        <span class="font-display text-xl">TechPath</span>
+        <span class="text-xs font-medium text-white/60">Navigate your next role</span>
+      </div>
+    </a>
+
+    <div class="hidden items-center gap-8 text-sm font-medium text-white/70 md:flex">
+      @for (link of navLinks; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="text-white"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="relative transition-colors duration-200 hover:text-white"
+          (click)="closeMenu()"
+        >
+          <span>{{ link.label }}</span>
+          <span class="absolute inset-x-0 bottom-[-10px] h-[2px] scale-x-0 rounded-full bg-gradient-to-r from-primary to-accent transition-transform duration-300 group-hover:scale-x-100 md:group-hover:scale-x-100"></span>
+        </a>
+      }
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a
+        class="hidden rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition hover:shadow-primary/40 md:inline-flex"
+        routerLink="/compare"
+      >
+        Compare Paths
+      </a>
+
+      <button
+        class="inline-flex items-center rounded-full border border-white/10 bg-white/5 p-2 text-white transition hover:bg-white/10 hover:text-white md:hidden"
+        type="button"
+        (click)="toggleMenu()"
+        aria-label="Toggle navigation"
+      >
+        @if (isMenuOpen()) {
+          <lucide-icon name="x" class="h-5 w-5"></lucide-icon>
+        } @else {
+          <lucide-icon name="menu" class="h-5 w-5"></lucide-icon>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (isMenuOpen()) {
+    <div class="border-t border-white/5 bg-black/70 px-6 py-4 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col gap-4 text-base text-white/80">
+        @for (link of navLinks; track link.path) {
+          <a [routerLink]="link.path" (click)="closeMenu()" class="rounded-xl bg-white/5 px-4 py-3 font-medium transition hover:bg-white/10">
+            {{ link.label }}
+          </a>
+        }
+        <a routerLink="/resources" (click)="closeMenu()" class="rounded-xl bg-gradient-to-r from-primary to-accent px-4 py-3 text-center font-semibold text-white shadow-card">
+          Start Learning
+        </a>
+      </div>
+    </div>
+  }
+</nav>

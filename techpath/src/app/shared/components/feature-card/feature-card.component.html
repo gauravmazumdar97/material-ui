@@ -1,0 +1,11 @@
+<div class="group rounded-3xl border border-white/10 bg-white/5 p-6 shadow-card backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/10" data-aos="fade-up">
+  <div class="flex items-center gap-3">
+    <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/80 to-accent/80 text-white shadow-lg">
+      <lucide-icon [name]="feature.icon" class="h-5 w-5"></lucide-icon>
+    </div>
+    <h3 class="font-display text-lg text-white">{{ feature.title }}</h3>
+  </div>
+  <p class="mt-4 text-sm leading-relaxed text-white/70">
+    {{ feature.description }}
+  </p>
+</div>

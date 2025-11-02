@@ -1,0 +1,65 @@
+<footer class="border-t border-white/5 bg-black/40 text-sm text-white/70 backdrop-blur-xl">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 py-12 sm:px-8 lg:flex-row lg:justify-between">
+    <div class="max-w-sm space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="grid h-12 w-12 place-items-center rounded-3xl bg-gradient-to-br from-primary to-accent text-lg font-extrabold text-white shadow-card">
+          TP
+        </div>
+        <div>
+          <p class="font-display text-xl text-white">TechPath</p>
+          <p class="text-xs uppercase tracking-[0.3em] text-white/50">Roadmaps for modern tech careers</p>
+        </div>
+      </div>
+      <p class="leading-relaxed text-white/60">
+        Build confidence with curated skill paths, live community support, and actionable guidance tailored to your next role in tech.
+      </p>
+      <div class="flex items-center gap-3">
+        @for (social of socials; track social.label) {
+          <a
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:border-white/40 hover:bg-white/10"
+            [href]="social.url"
+            rel="noopener"
+            target="_blank"
+            [attr.aria-label]="social.label"
+          >
+            <lucide-icon [name]="social.icon" class="h-4 w-4"></lucide-icon>
+          </a>
+        }
+      </div>
+    </div>
+
+    <div class="flex grow flex-col gap-8 sm:flex-row sm:justify-end">
+      <div class="min-w-[180px] space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">Explore</p>
+        <ul class="space-y-3">
+          @for (link of navigation; track link.label) {
+            <li>
+              <a [routerLink]="link.path" [fragment]="link.fragment" class="transition hover:text-white">
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+      <div class="min-w-[180px] space-y-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">Company</p>
+        <ul class="space-y-3">
+          @for (link of policies; track link.label) {
+            <li>
+              <a [routerLink]="link.path" class="transition hover:text-white">
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-white/5 bg-black/50">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-6 text-xs text-white/50 sm:px-8 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {{ year }} TechPath. All rights reserved.</p>
+      <p class="text-white/40">Crafted with curiosity, grit, and a love for learning.</p>
+    </div>
+  </div>
+</footer>

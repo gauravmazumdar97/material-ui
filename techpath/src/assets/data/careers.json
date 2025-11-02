@@ -1,0 +1,82 @@
+[
+  {
+    "id": "data-analyst",
+    "title": "Data Analyst",
+    "description": "Translate raw data into clear business insights using dashboards, SQL, and storytelling.",
+    "steps": 6,
+    "level": "Intermediate",
+    "demand": "High",
+    "demandScore": 82,
+    "icon": "database",
+    "tags": ["SQL", "Tableau", "Python"],
+    "highlights": [
+      "Structured capstone using real datasets",
+      "Hiring manager portfolio checklist",
+      "Interview drills with scenario prompts"
+    ]
+  },
+  {
+    "id": "web-developer",
+    "title": "Web Developer",
+    "description": "Build responsive front-end experiences with Angular, TypeScript, and scalable design systems.",
+    "steps": 6,
+    "level": "Intermediate",
+    "demand": "Very High",
+    "demandScore": 91,
+    "icon": "code",
+    "tags": ["Angular", "TypeScript", "Accessibility"],
+    "highlights": [
+      "Design-to-code challenges",
+      "Component library architecture",
+      "Performance & accessibility audits"
+    ]
+  },
+  {
+    "id": "ai-engineer",
+    "title": "AI Engineer",
+    "description": "Ship intelligent features by combining machine learning fundamentals with GenAI tooling.",
+    "steps": 6,
+    "level": "Intermediate",
+    "demand": "Very High",
+    "demandScore": 95,
+    "icon": "brain",
+    "tags": ["Python", "MLOps", "GenAI"],
+    "highlights": [
+      "Model experimentation playbook",
+      "Responsible AI and evaluation labs",
+      "Deployment guide for scalable inference"
+    ]
+  },
+  {
+    "id": "cybersecurity-analyst",
+    "title": "Cybersecurity Analyst",
+    "description": "Defend modern infrastructures with threat modeling, detection engineering, and incident response.",
+    "steps": 6,
+    "level": "Intermediate",
+    "demand": "High",
+    "demandScore": 88,
+    "icon": "shield",
+    "tags": ["Threat Modeling", "SIEM", "Zero Trust"],
+    "highlights": [
+      "Hands-on labs mirroring SOC runbooks",
+      "Cloud security posture assessments",
+      "Interview bank with scenario walkthroughs"
+    ]
+  },
+  {
+    "id": "cloud-architect",
+    "title": "Cloud Architect",
+    "description": "Design and optimize resilient cloud architectures across AWS, infrastructure as code, and automation.",
+    "steps": 6,
+    "level": "Intermediate",
+    "demand": "Very High",
+    "demandScore": 93,
+    "icon": "cloud",
+    "tags": ["AWS", "Terraform", "DevOps"],
+    "highlights": [
+      "Reference architectures for scale",
+      "Cost optimization playbooks",
+      "Certification-aligned study sprints"
+    ]
+  }
+]

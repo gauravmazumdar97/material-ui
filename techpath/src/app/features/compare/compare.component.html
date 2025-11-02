@@ -1,0 +1,48 @@
+<section class="mx-auto w-full max-w-6xl space-y-10 px-6 py-20 text-white sm:px-8">
+  <header class="space-y-4" data-aos="fade-up">
+    <h1 class="font-display text-4xl">Compare career paths</h1>
+    <p class="max-w-3xl text-base leading-relaxed text-white/70">
+      Evaluate difficulty, market demand, and salary expectations across TechPath roadmaps to choose the journey that matches your goals.
+    </p>
+  </header>
+
+  @if (comparison$ | async; as rows) {
+    <div class="overflow-hidden rounded-3xl border border-white/10 bg-white/5 shadow-card" data-aos="fade-up" data-aos-delay="100">
+      <table class="min-w-full divide-y divide-white/10 text-sm">
+        <thead class="bg-white/5 text-left uppercase tracking-[0.25em] text-white/50">
+          <tr>
+            <th class="px-6 py-4">Role</th>
+            <th class="px-6 py-4">Level</th>
+            <th class="px-6 py-4">Demand</th>
+            <th class="px-6 py-4">Focus areas</th>
+            <th class="px-6 py-4">Salary range*</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/10">
+          @for (row of rows; track row.id) {
+            <tr class="transition hover:bg-white/10">
+              <td class="px-6 py-5">
+                <div class="flex flex-col gap-1">
+                  <span class="font-semibold text-white">{{ row.title }}</span>
+                  <span class="text-xs text-white/50">{{ row.description }}</span>
+                </div>
+              </td>
+              <td class="px-6 py-5 text-white/70">{{ row.level }}</td>
+              <td class="px-6 py-5">
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold">
+                  <lucide-icon name="trending-up" class="h-4 w-4"></lucide-icon>
+                  {{ row.demand }}
+                </span>
+              </td>
+              <td class="px-6 py-5 text-white/70">{{ row.focusAreas }}</td>
+              <td class="px-6 py-5 text-white/70">{{ row.salaryRange }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-white/40">*Salary estimates are based on aggregated public job postings across North America.</p>
+  } @else {
+    <p class="text-white/60">Loading comparison data...</p>
+  }
+</section>

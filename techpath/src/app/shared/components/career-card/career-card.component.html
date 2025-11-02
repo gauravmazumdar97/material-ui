@@ -1,0 +1,47 @@
+<article
+  class="group flex h-full flex-col justify-between rounded-3xl border border-white/10 bg-white/5 p-6 shadow-card backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/30 hover:bg-white/10"
+  data-aos="fade-up"
+>
+  <div class="flex items-start gap-4">
+    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary/80 to-accent/80 text-white shadow-lg">
+      <lucide-icon [name]="career.icon" class="h-6 w-6"></lucide-icon>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-[0.35em] text-white/50">{{ career.level }} level</p>
+      <h3 class="mt-1 font-display text-xl text-white">{{ career.title }}</h3>
+    </div>
+  </div>
+
+  <p class="mt-4 text-sm leading-relaxed text-white/70">
+    {{ career.description }}
+  </p>
+
+  <div class="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold">
+    <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-white/80">
+      <lucide-icon name="layers" class="h-4 w-4"></lucide-icon>
+      {{ career.steps }} steps
+    </span>
+    <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-white/80">
+      <lucide-icon name="trending-up" class="h-4 w-4"></lucide-icon>
+      <span [ngClass]="demandTone">{{ career.demand }} demand</span>
+    </span>
+    @if (career.tags?.length) {
+      @for (tag of career.tags; track tag) {
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-white/60">
+          {{ tag }}
+        </span>
+      }
+    }
+  </div>
+
+  <button
+    mat-button
+    color="primary"
+    class="mt-6 inline-flex items-center justify-start gap-2 text-sm font-semibold text-white transition hover:text-accent"
+    (click)="onStartLearning()"
+    type="button"
+  >
+    Start Learning
+    <lucide-icon name="arrow-right" class="h-4 w-4"></lucide-icon>
+  </button>
+</article>

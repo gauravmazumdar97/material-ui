@@ -1,0 +1,45 @@
+<div class="relative overflow-hidden">
+  <div class="absolute inset-x-0 top-0 -z-10 h-[520px] bg-gradient-to-b from-primary/25 via-ink to-ink blur-3xl"></div>
+
+  <section class="mx-auto w-full max-w-6xl px-6 pb-12 pt-16 sm:px-8 md:pt-24">
+    <app-hero-section
+      [eyebrow]="hero.eyebrow"
+      [title]="hero.title"
+      [subtitle]="hero.subtitle"
+      [ctaLabel]="hero.ctaLabel"
+      [placeholder]="hero.placeholder"
+      [searchControl]="searchControl"
+      (search)="onSearchSubmitted($event)"
+      (cta)="scrollToRoadmaps()"
+    ></app-hero-section>
+  </section>
+
+  <section class="mx-auto w-full max-w-6xl px-6 pb-24 sm:px-8" id="roadmaps">
+    <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl space-y-4" data-aos="fade-up">
+        <h2 class="font-display text-3xl text-white sm:text-4xl">
+          Choose your career path
+        </h2>
+        <p class="text-base leading-relaxed text-white/70">
+          Curated learning journeys with measurable milestones, designed to help you build the exact skills hiring teams expect.
+        </p>
+      </div>
+      <p class="text-xs uppercase tracking-[0.3em] text-white/40" data-aos="fade-up">Filtered by: {{ searchControl.value || 'All roles' }}</p>
+    </div>
+
+    @if (careerPaths$ | async; as careerPaths) {
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        @for (career of careerPaths; track trackByCareer($index, career)) {
+          <app-career-card [career]="career" (startLearning)="onStartLearning(career)"></app-career-card>
+        }
+      </div>
+      @if (careerPaths.length === 0) {
+        <div class="mt-10 rounded-3xl border border-dashed border-white/15 bg-white/5 p-10 text-center text-white/60">
+          <p>No paths match your search yet. Try a different keyword or explore all roles.</p>
+        </div>
+      }
+    }
+  </section>
+
+  <app-why-choose-section [features]="featureItems"></app-why-choose-section>
+</div>
